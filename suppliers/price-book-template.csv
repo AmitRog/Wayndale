@@ -1,0 +1,18 @@
+item,category,basis,price,currency,metal_price_basis,valid_from,valid_until,min_qty,notes
+14K yellow gold casting grain,metal,per_gram,,USD,"LBMA PM fix + premium %",,,1,"State alloy purity and casting loss % separately"
+18K yellow gold casting grain,metal,per_gram,,USD,,,,1,
+Platinum 950,metal,per_gram,,USD,,,,1,
+Casting,service,fixed_per_piece,,USD,,,,1,
+Casting,service,per_gram,,USD,,,,1,
+CAD - ring standard,service,fixed,,USD,,,,1,"Revisions included?"
+CAD - complex / organic,service,fixed,,USD,,,,1,
+Resin prototype,service,fixed,,USD,,,,1,
+Setting - round prong 0.30-1.00ct,service,per_stone,,USD,,,,1,
+Setting - bezel 0.30-1.00ct,service,per_stone,,USD,,,,1,
+Setting - melee under 0.08ct,service,per_stone,,USD,,,,1,
+Polishing / finishing,service,fixed,,USD,,,,1,
+Engraving,service,per_character,,USD,,,,1,
+Rhodium plating,service,fixed,,USD,,,,1,
+Rush production,surcharge,percent,,,,,,1,"State achievable lead time"
+Complexity multiplier,surcharge,multiplier,,,,,,1,"Define levels 1-5"
+Quantity discount 5 / 25 / 100,discount,percent,,,,,,5,
