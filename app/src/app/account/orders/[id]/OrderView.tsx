@@ -107,13 +107,13 @@ export default function OrderView({ id }: { id: string }) {
     <div className="wrap pt-[clamp(6.5rem,11vw,9rem)] pb-28">
       <p className="label mb-5">
         <Link href="/account" className="link">Account</Link> / {o.id}
-        {o.sample ? " · sample order" : ""}
+        {o.sample ? ", sample order" : ""}
       </p>
       <div className="grid-12 gap-y-12">
         <div className="col-span-12 lg:col-span-7">
           <h1 className="display d-lg">{o.designName}</h1>
           <p className="label mt-3">
-            {METALS[o.spec.metal].label} · version {o.version} · {o.confirmedPrice ? "confirmed price" : "estimated price"} <Price cents={price} className="label-ink" />
+            {METALS[o.spec.metal].label}, version {o.version}, {o.confirmedPrice ? "confirmed price" : "estimated price"} <Price cents={price} className="label-ink" />
           </p>
 
           {/* the three things a customer must always know */}
@@ -131,7 +131,7 @@ export default function OrderView({ id }: { id: string }) {
             {s.quote === "confirmed" && (
               <div className="rule pt-6">
                 <p className="display d-md"><Price cents={price} /></p>
-                <p className="label mt-2">Confirmed price · valid until {o.quoteExpires ? new Date(o.quoteExpires).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "—"} · taxes and duties calculated separately</p>
+                <p className="label mt-2">Confirmed price, valid until {o.quoteExpires ? new Date(o.quoteExpires).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "—"}, taxes and duties calculated separately</p>
                 <div className="flex gap-3 mt-5 flex-wrap">
                   <button className="btn" onClick={accept}>Accept quote</button>
                   {declining ? (
@@ -216,7 +216,7 @@ export default function OrderView({ id }: { id: string }) {
           <ol className="rule">
             {[...o.timeline].reverse().map((t, i) => (
               <li key={i} className="border-b border-line py-3 grid grid-cols-[9.5rem_1fr_auto] gap-4 text-[0.9rem] items-baseline">
-                <span className="label">{new Date(t.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {new Date(t.at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span>
+                <span className="label">{new Date(t.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}, {new Date(t.at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span>
                 <span>{t.text}</span>
                 <span className="label">{t.by}</span>
               </li>

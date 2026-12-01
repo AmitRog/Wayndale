@@ -16,10 +16,9 @@ export default function Account() {
     <div className="wrap pt-[clamp(7rem,12vw,10rem)] pb-28">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="label mb-4">Your account</p>
           <h1 className="display d-lg">{user.name}</h1>
           <p className="label mt-3">
-            {user.email} · email {user.emailVerified ? "verified" : "unverified"} · phone {user.phoneVerified ? "verified" : "unverified"} · demo session
+            {user.email}, email {user.emailVerified ? "verified" : "unverified"}, phone {user.phoneVerified ? "verified" : "unverified"}, demo session
           </p>
         </div>
         <div className="flex gap-3 flex-wrap">
@@ -47,8 +46,8 @@ export default function Account() {
                   <div>
                     <p className="display d-sm">{o.designName}</p>
                     <p className="label mt-1">
-                      {o.id} · {METALS[o.spec.metal].short}
-                      {o.sample ? " · sample order" : ""}
+                      {o.id}, {METALS[o.spec.metal].short}
+                      {o.sample ? ", sample order" : ""}
                     </p>
                   </div>
                   <div>
@@ -81,7 +80,7 @@ export default function Account() {
               <li key={d.id} className="border-b border-line py-6 grid md:grid-cols-[1.2fr_1.6fr_auto] gap-x-8 gap-y-3">
                 <div>
                   <p className="display d-sm">{d.name}</p>
-                  <p className="label mt-1">{d.id} · {d.visibility} · {d.validation.replace(/_/g, " ")}</p>
+                  <p className="label mt-1">{d.id}, {d.visibility}, {d.validation.replace(/_/g, " ")}</p>
                 </div>
                 <ol className="text-[0.88rem] space-y-1">
                   {d.versions.map((v) => (

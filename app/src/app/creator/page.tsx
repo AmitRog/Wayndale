@@ -91,7 +91,7 @@ function DesignRow({ d, sub }: { d: Design; sub?: Submission }) {
       <div className="grid-12 gap-y-3 items-baseline">
         <div className="col-span-12 md:col-span-5">
           <h3 className="display d-sm">{d.name}</h3>
-          <p className="label mt-1">{d.id} · v{v.v} of {d.versions.length} · {METALS[v.spec.metal].short} · {day(d.createdAt)}</p>
+          <p className="label mt-1">{d.id}, v{v.v} of {d.versions.length}, {METALS[v.spec.metal].short}, {day(d.createdAt)}</p>
         </div>
         <p className="col-span-7 md:col-span-4"><span className="status" data-tone={STATUS_TONE(sub?.status)}>{STATUS_TEXT(sub?.status)}</span></p>
         <div className="col-span-5 md:col-span-3 flex justify-end gap-4 items-baseline">
@@ -204,7 +204,7 @@ export default function CreatorPage() {
       <PageHead kicker="Creator studio" title={<>{creator.displayName}</>} lede={creator.aesthetic || creator.bio || "Your studio. Designs, their review, and what they earn."}>
         <div className="flex flex-wrap gap-x-8 gap-y-2 mt-8 label">
           <span>/designers/{creator.slug}</span>
-          <span>{designs.length} design{designs.length === 1 ? "" : "s"} · {published} published</span>
+          <span>{designs.length} design{designs.length === 1 ? "" : "s"}, {published} published</span>
           <span>Public page appears with your first published design</span>
         </div>
       </PageHead>
@@ -234,7 +234,7 @@ export default function CreatorPage() {
             <ol>
               {PIPELINE.slice(1).map(([k, l, t], i) => (
                 <li key={k} className="py-3 rule">
-                  <p className="text-[0.95rem]"><span className="label mr-3">0{i + 1}</span>{l}</p>
+                  <p className="text-[0.95rem]"><span className="label mr-3">{i + 1}.</span>{l}</p>
                   <p className="text-[0.84rem] mt-1" style={{ color: "var(--muted)" }}>{t}</p>
                 </li>
               ))}
@@ -271,7 +271,7 @@ export default function CreatorPage() {
           <div className="mt-[clamp(4rem,7vw,6rem)] pt-10" style={{ borderTop: "1px solid var(--ink)" }}>
             <div className="flex flex-wrap justify-between gap-3 items-baseline">
               <h3 className="display d-sm">Sample statement — Ilan Varga</h3>
-              <span className="status" data-tone="demo">Fictional creator · sample data</span>
+              <span className="status" data-tone="demo">Fictional creator, sample data</span>
             </div>
             <p className="prose-body mt-3 mb-8">Not yours, and not real sales. Shown so you can see what a statement looks like once orders exist: two releases, one payout, and one cancelled order reversed in full.</p>
             <Statement ledger={ledger} creator="ilan-varga" sample />

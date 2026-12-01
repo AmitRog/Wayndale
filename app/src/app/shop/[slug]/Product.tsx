@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Plate, Price } from "@/components/bits";
+import { Hallmark, Plate, Price } from "@/components/bits";
 import Live from "@/components/Live";
 import { useEstimate, useGate } from "@/components/hooks";
 import { creatorBySlug } from "@/lib/creators";
@@ -102,7 +102,7 @@ export default function Product({ slug }: { slug: string }) {
               <img className="still" style={{ inset: "7%", width: "86%", height: "86%" }} src={`/renders/${p.id}-${view}.webp`} alt={`${p.name}, ${VIEW_LABEL[view].toLowerCase()} view`} />
             )}
             <div className="plate-cap label">
-              <span>{live ? "Live parametric model · drag to turn" : changed ? "Live preview of your configuration" : "Concept render"}</span>
+              <span>{live ? "Live model: drag to turn it" : changed ? "Live preview of your configuration" : "Concept render"}</span>
               <span>Not yet manufactured</span>
             </div>
           </div>
@@ -138,7 +138,7 @@ export default function Product({ slug }: { slug: string }) {
           <p className="lede mt-8">{p.story}</p>
 
           <div className="mt-10 rule pt-6" aria-live="polite">
-            <p className="label mb-2">Indicative price{changed ? " · your configuration" : ""}</p>
+            <p className="label mb-2">Indicative price{changed ? ", your configuration" : ""}</p>
             <p className="display d-md pending" data-pending={loading}>
               {est ? (
                 <>
@@ -148,12 +148,12 @@ export default function Product({ slug }: { slug: string }) {
                 "…"
               )}
             </p>
-            <p className="label mt-2">Estimate from a sample price book · confirmed by a specialist at quote stage · taxes and duties calculated separately</p>
+            <p className="label mt-2">An estimate from a sample price book. A specialist confirms the price at quote stage; taxes and duties are calculated separately.</p>
           </div>
 
           <div className="mt-8 space-y-7">
             <fieldset>
-              <legend className="label mb-3">Metal — {METALS[spec.metal].label}</legend>
+              <legend className="label mb-3"><Hallmark metal={spec.metal} /> {METALS[spec.metal].label}</legend>
               <div className="flex flex-wrap gap-3">
                 {(Object.keys(METALS) as MetalId[]).map((m) => (
                   <button key={m} className="swatch" title={METALS[m].label} aria-label={METALS[m].label} aria-pressed={spec.metal === m} style={{ background: `linear-gradient(135deg, #fff8 0%, ${METALS[m].color} 40%, ${METALS[m].color} 60%, #0002 100%)` }} onClick={() => setSpec({ ...spec, metal: m })} />
@@ -174,7 +174,7 @@ export default function Product({ slug }: { slug: string }) {
             )}
             {ringLike && (
               <fieldset>
-                <legend className="label mb-3">Ring size (US) — {spec.ringSize} · confirmed before making</legend>
+                <legend className="label mb-3">Ring size (US): {spec.ringSize}, confirmed before making</legend>
                 <input type="range" min={3} max={13} step={0.25} value={spec.ringSize} onChange={(e) => setSpec({ ...spec, ringSize: +e.target.value })} className="w-full accent-[var(--ink)]" aria-label="Ring size" />
               </fieldset>
             )}

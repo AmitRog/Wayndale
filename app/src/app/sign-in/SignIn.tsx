@@ -59,7 +59,6 @@ export default function SignIn() {
   return (
     <div className="wrap pt-[clamp(7rem,12vw,11rem)] pb-28 grid-12 gap-y-16">
       <div className="col-span-12 lg:col-span-6 xl:col-span-5">
-        <p className="label mb-5">Account</p>
         <h1 className="display d-md">{step === "form" ? "One account, verified twice." : "Two codes and you are in."}</h1>
         <p className="prose-body mt-6">
           Browsing is open to everyone. Designing, saving, quoting and buying need an account with a verified email and phone — it is how we protect your designs and your order.

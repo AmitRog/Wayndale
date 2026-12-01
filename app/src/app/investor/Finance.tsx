@@ -75,7 +75,7 @@ export default function Finance() {
             <li key={l} className="py-3 rule">
               <div className="flex justify-between text-[0.95rem]">
                 <span>{l}</span>
-                <span className="font-mono text-[0.82rem]">{$(v)} · {Math.round((v / total) * 100)}%</span>
+                <span className="font-mono text-[0.82rem]">{$(v)}, {Math.round((v / total) * 100)}%</span>
               </div>
               <div className="mt-2 h-[3px]" style={{ background: "var(--line)" }}>
                 <div style={{ width: `${(v / budget.reduce((m, [, q]) => Math.max(m, q), 0)) * 100}%`, height: "100%", background: "var(--ink)", transition: "width .5s" }} />
@@ -185,9 +185,9 @@ export default function Finance() {
             <path d={path} fill="none" stroke="var(--ink)" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="flex justify-between label mt-2">
-            <span>Month 1 · {$(rows[0].cash)}</span>
-            <span>Lowest · month {trough.month} · {$(trough.cash)}</span>
-            <span>Month {months} · {$(rows[rows.length - 1].cash)}</span>
+            <span>Month 1, {$(rows[0].cash)}</span>
+            <span>Lowest, month {trough.month}, {$(trough.cash)}</span>
+            <span>Month {months}, {$(rows[rows.length - 1].cash)}</span>
           </div>
           <p className="text-[0.88rem] mt-4" style={{ color: "var(--muted)" }}>
             Dashed line is zero. {trough.cash < 0 ? `This path runs out of cash in month ${rows.find((r) => r.cash < 0)!.month} — it needs more capital, cheaper acquisition or slower fixed costs.` : "This path never runs out of cash."}{" "}

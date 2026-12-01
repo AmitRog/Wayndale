@@ -53,7 +53,7 @@ export default function Concierge() {
   const msgs = hydrated ? messages : [];
   return (
     <>
-      <PageHead kicker="Concierge" title={<>Ask us anything. <em>We would rather you did.</em></>} lede="A stone you are unsure of, a size you do not know, an order you are waiting for. Start here; a person takes over whenever the question deserves one." />
+      <PageHead kicker="Concierge" title={<>Ask the concierge</>} lede="A stone you are unsure of, a size you do not know, an order you are waiting for. Start here; a person takes over whenever the question deserves one." />
       <section className="wrap grid-12 gap-y-12 pb-28">
         <div className="col-span-12 lg:col-span-7">
           <div className="rule border-b border-line min-h-[18rem] max-h-[30rem] overflow-y-auto py-6 space-y-6" aria-live="polite">

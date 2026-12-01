@@ -1,7 +1,7 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Price } from "@/components/bits";
+import { Hallmark, Price } from "@/components/bits";
 import Live from "@/components/Live";
 import { useEstimate, useGate, useHydrated } from "@/components/hooks";
 import { buildPiece } from "@/engine/pieces";
@@ -268,12 +268,12 @@ export default function Studio() {
             {STEPS.map(([s, l], i) => (
               <li key={s}>
                 <button className="label whitespace-nowrap" disabled={!canGo(s)} onClick={() => setStep(s)} aria-current={step === s ? "step" : undefined} style={{ color: step === s ? "var(--accent)" : canGo(s) ? "var(--ink)" : undefined, opacity: canGo(s) ? 1 : 0.5 }}>
-                  0{i + 1} {l}
+                  {i + 1}. {l}
                 </button>
               </li>
             ))}
           </ol>
-          <span className="label whitespace-nowrap hidden md:inline">The studio · prototype</span>
+          <span className="label whitespace-nowrap hidden md:inline">Prototype</span>
         </div>
       </div>
 
@@ -281,7 +281,7 @@ export default function Studio() {
       {step === "brief" && (
         <div className="wrap grid-12 gap-y-12 py-[clamp(2.5rem,6vw,6rem)]">
           <div className="col-span-12 lg:col-span-8">
-            <p className="label mb-6">Tell us, as you would tell a friend</p>
+            <p className="label mb-6">Describe the piece in your own words</p>
             <label htmlFor="brief" className="sr-only">
               Describe your piece
             </label>
@@ -311,7 +311,7 @@ export default function Studio() {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="label mb-3">Budget — optional, and it stays between us</legend>
+                <legend className="label mb-3">Budget (optional)</legend>
                 <div className="flex gap-3 items-end">
                   <input aria-label="Budget amount" className="field" inputMode="numeric" placeholder="e.g. 5000" value={budget} onChange={(e) => setBudget(e.target.value === "" ? "" : Number(e.target.value.replace(/\D/g, "")))} />
                   <div className="flex gap-1">
@@ -324,7 +324,7 @@ export default function Studio() {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="label mb-3">Inspiration image — optional</legend>
+                <legend className="label mb-3">Inspiration image: optional</legend>
                 <label className="chip inline-block cursor-pointer">
                   {refImg ? "Replace image" : "Add an image"}
                   <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f && f.size < 8e6) setRefImg(URL.createObjectURL(f)); }} />
@@ -368,10 +368,10 @@ export default function Studio() {
       {step === "concepts" && (
         <div className="wrap py-[clamp(2rem,4vw,4rem)]">
           <div className="grid-12 gap-y-6 mb-[clamp(2rem,4vw,4rem)]">
-            <h1 className="display d-lg col-span-12 lg:col-span-7">Three ways to say it.</h1>
+            <h1 className="display d-lg col-span-12 lg:col-span-7">Three concepts from your brief</h1>
             <div className="col-span-12 lg:col-span-4 lg:col-start-9">
               <p className="label mb-2">What we read in your brief</p>
-              <p className="text-[0.9rem]">{read.join(" · ")}</p>
+              <p className="text-[0.9rem]">{read.join("; ")}</p>
               <p className="label mt-4">
                 Prototype note: these concepts are assembled by a rule-based interpreter from our parametric library — they are not live output from a generative model. Each is a real 3D model; drag to turn it.
               </p>
@@ -397,20 +397,20 @@ export default function Studio() {
             </div>
             <div className="absolute top-4 left-4 right-4 flex justify-between gap-4 pointer-events-none">
               <span className="label">
-                {name} · v{at + 1} of {versions.length}
+                <Hallmark metal={spec.metal} /> {name}, version {at + 1} of {versions.length}
               </span>
-              <span className="label text-right">Live parametric preview · not CAD</span>
+              <span className="label text-right">Live preview, not a CAD file</span>
             </div>
             {est && (
               <>
                 <span className="dim max-md:!hidden" style={{ left: "1rem", top: "42%" }}>
-                  H {est.dims.height.toFixed(1)} mm · est.
+                  Height {est.dims.height.toFixed(1)} mm (est.)
                 </span>
                 <span className="dim r max-md:!hidden" style={{ right: "1rem", top: "58%" }}>
-                  W {est.dims.width.toFixed(1)} mm · est.
+                  Width {est.dims.width.toFixed(1)} mm (est.)
                 </span>
                 <span className="dim max-md:!hidden" style={{ left: "1rem", top: "74%" }}>
-                  Metal ≈ {est.metalGrams.toFixed(1)} g
+                  Metal about {est.metalGrams.toFixed(1)} g
                 </span>
               </>
             )}
@@ -491,7 +491,7 @@ export default function Studio() {
               {tab === "materials" && (
                 <div className="space-y-7">
                   <fieldset>
-                    <legend className="label mb-3">Metal — {METALS[spec.metal].label}</legend>
+                    <legend className="label mb-3">Metal: {METALS[spec.metal].label}</legend>
                     <div className="flex flex-wrap gap-3">
                       {(Object.keys(METALS) as MetalId[]).map((m) => (
                         <button key={m} className="swatch" title={METALS[m].label} aria-label={METALS[m].label} aria-pressed={spec.metal === m} style={{ background: `linear-gradient(135deg, #fff8 0%, ${METALS[m].color} 40%, ${METALS[m].color} 60%, #0002 100%)` }} onClick={() => patch((s) => (s.metal = m), `Metal → ${METALS[m].label}`)} />
@@ -509,17 +509,17 @@ export default function Studio() {
                     </div>
                   </fieldset>
                   <fieldset>
-                    <legend className="label mb-2">Band width — {spec.bandWidth.toFixed(1)} mm</legend>
+                    <legend className="label mb-2">Band width: {spec.bandWidth.toFixed(1)} mm</legend>
                     <input type="range" className="w-full accent-[var(--ink)]" min={1.5} max={7} step={0.1} defaultValue={spec.bandWidth} key={`w${at}`} onPointerUp={(e) => patch((s) => (s.bandWidth = +(e.target as HTMLInputElement).value), `Band width → ${(e.target as HTMLInputElement).value} mm`)} onKeyUp={(e) => patch((s) => (s.bandWidth = +(e.target as HTMLInputElement).value), `Band width → ${(e.target as HTMLInputElement).value} mm`)} aria-label="Band width in millimetres" />
                   </fieldset>
                   <fieldset>
-                    <legend className="label mb-2">Band thickness — {spec.bandThickness.toFixed(1)} mm</legend>
+                    <legend className="label mb-2">Band thickness: {spec.bandThickness.toFixed(1)} mm</legend>
                     <input type="range" className="w-full accent-[var(--ink)]" min={0.9} max={3} step={0.1} defaultValue={spec.bandThickness} key={`t${at}`} onPointerUp={(e) => patch((s) => (s.bandThickness = +(e.target as HTMLInputElement).value), `Band thickness → ${(e.target as HTMLInputElement).value} mm`)} onKeyUp={(e) => patch((s) => (s.bandThickness = +(e.target as HTMLInputElement).value), `Band thickness → ${(e.target as HTMLInputElement).value} mm`)} aria-label="Band thickness in millimetres" />
                   </fieldset>
                   {centre && (
                     <>
                       <fieldset>
-                        <legend className="label mb-3">Centre stone — {STONES[centre.kind].label}</legend>
+                        <legend className="label mb-3">Centre stone: {STONES[centre.kind].label}</legend>
                         <div className="flex flex-wrap gap-2">
                           {(Object.keys(STONES) as StoneKind[]).map((k) => (
                             <button key={k} className="chip" aria-pressed={centre.kind === k} onClick={() => patch((s) => (s.stones.find((x) => x.role === "center")!.kind = k), `Centre stone → ${STONES[k].label}`)}>
@@ -530,7 +530,7 @@ export default function Studio() {
                         <p className="label mt-3">Availability is confirmed with suppliers at quote stage. Treatments are disclosed before you commit.</p>
                       </fieldset>
                       <fieldset>
-                        <legend className="label mb-2">Centre weight — {centre.carat} ct each</legend>
+                        <legend className="label mb-2">Centre weight: {centre.carat} ct each</legend>
                         <input type="range" className="w-full accent-[var(--ink)]" min={0.2} max={2.5} step={0.05} defaultValue={centre.carat} key={`c${at}`} onPointerUp={(e) => patch((s) => (s.stones.find((x) => x.role === "center")!.carat = +(e.target as HTMLInputElement).value), `Centre → ${(e.target as HTMLInputElement).value} ct`)} onKeyUp={(e) => patch((s) => (s.stones.find((x) => x.role === "center")!.carat = +(e.target as HTMLInputElement).value), `Centre → ${(e.target as HTMLInputElement).value} ct`)} aria-label="Centre stone carat weight" />
                       </fieldset>
                       {spec.ringSize !== undefined && spec.archetype !== "signet" && (
@@ -549,7 +549,7 @@ export default function Studio() {
                   )}
                   {accent && (
                     <fieldset>
-                      <legend className="label mb-3">Accent stones — {accent.qty}</legend>
+                      <legend className="label mb-3">Accent stones: {accent.qty}</legend>
                       <div className="flex gap-2">
                         <button className="chip" onClick={() => patch((s) => { const a = s.stones.find((x) => x.role === "accent")!; a.qty = Math.max(2, a.qty - 2); }, `Accent stones → ${Math.max(2, accent.qty - 2)}`)}>− 2</button>
                         <button className="chip" onClick={() => patch((s) => { const a = s.stones.find((x) => x.role === "accent")!; a.qty = Math.min(24, a.qty + 2); }, `Accent stones → ${Math.min(24, accent.qty + 2)}`)}>+ 2</button>
@@ -589,7 +589,7 @@ export default function Studio() {
                       <div>
                         <p className="label" style={{ color: i === at ? "var(--accent)" : undefined }}>
                           Version {i + 1}
-                          {i === at ? " · current" : ""}
+                          {i === at ? ", current" : ""}
                         </p>
                         <p className="text-[0.9rem] mt-0.5">{v.note}</p>
                       </div>
@@ -620,7 +620,7 @@ export default function Studio() {
         <div className="wrap py-[clamp(2rem,5vw,5rem)]">
           <div className="grid-12 gap-y-10">
             <div className="col-span-12 lg:col-span-5">
-              <p className="label mb-4">Digital Jewelry Blueprint · {blueprint.id} · v{blueprint.version}</p>
+              <p className="label mb-4">Digital Jewelry Blueprint, {blueprint.id}, v{blueprint.version}</p>
               <h1 className="display d-lg">{name}</h1>
               <p className="status mt-6" data-tone="wait">
                 {VALIDATION_LABEL[blueprint.validation.stage]}
@@ -672,13 +672,13 @@ export default function Studio() {
                             {s.qty} × {s.type}, {s.shape}, {s.caratEach} ct
                           </span>
                           <span className="label">
-                            {s.role} · {s.setting}
+                            {s.role}, {s.setting}
                           </span>
                         </div>
                         <p className="label mt-1.5">
-                          {s.approxMm} mm · {s.origin} · colour {s.colour} · {s.treatment}
+                          {s.approxMm} mm, {s.origin}, colour {s.colour}, {s.treatment}
                         </p>
-                        <p className="label mt-1">Inventory SKU — unassigned · Report no. — none yet · {s.reportPolicy}</p>
+                        <p className="label mt-1">No inventory SKU or report number assigned yet. {s.reportPolicy}.</p>
                       </div>
                     ))}
                   </div>
@@ -687,7 +687,7 @@ export default function Studio() {
               <section>
                 <h2 className="label label-ink mb-2">Manufacturing</h2>
                 <p className="text-[0.9rem] rule pt-3">{blueprint.manufacturing.method}</p>
-                <p className="label mt-3">{blueprint.manufacturing.steps.join(" → ")}</p>
+                <p className="label mt-3">{blueprint.manufacturing.steps.join(", then ")}</p>
                 <p className="label mt-3">Tolerances: {blueprint.manufacturing.tolerances}</p>
                 <p className="label mt-3">CAD: {blueprint.cad.status} Target formats: {blueprint.cad.formats.join(", ")}.</p>
               </section>
@@ -705,7 +705,7 @@ export default function Studio() {
                   <input type="checkbox" className="mt-1" checked={deposit} onChange={(e) => setDeposit(e.target.checked)} />
                   <span>
                     Hold my place with a refundable $49 reservation, credited to the order or returned in full.
-                    <span className="label block mt-1">Policy under evaluation · demo only — no charge is made</span>
+                    <span className="label block mt-1">This policy is under evaluation. In the demo no charge is made.</span>
                   </span>
                 </label>
                 <div className="flex gap-3 flex-wrap mt-6">

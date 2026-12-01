@@ -98,7 +98,7 @@ export function interpretBrief(text: string): { concepts: Concept[]; read: strin
       b.stones[0].carat = 0.5;
       b.bandWidth = 1.8;
       b.stones.push({ role: "accent", kind: "diamond_lab", shape: "round", carat: 0.01, qty: accents ? (accents % 2 ? accents + 1 : accents) : 10, setting: "flush" });
-      add("B", "The Quiet Row", `A plain solitaire with the count kept on its shoulders: ${b.stones[1].qty} flush-set diamonds, half on each side, almost invisible until the hand moves.`, b);
+      add("B", "Ten on the Shoulders", `A plain solitaire with the count kept on its shoulders: ${b.stones[1].qty} flush-set diamonds, half on each side, almost invisible until the hand moves.`, b);
 
       const c = base("T01");
       c.stones[1] = { role: "center", kind: (hidden && hidden !== "diamond" ? hidden : "sapphire") as StoneKind, shape: "emerald", carat: 0.45, qty: 1, setting: "bezel" };

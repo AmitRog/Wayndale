@@ -15,7 +15,7 @@ const STEPS: [string, string, string, string][] = [
 export default function Page() {
   return (
     <>
-      <PageHead kicker="How it works" title={<>From a sentence <em>to something you can hold.</em></>} lede="Six steps. You are involved in the first four; we carry the rest and tell you where things stand at every turn." />
+      <PageHead kicker="How it works" title={<>From your description to a finished piece, in six steps</>} lede="Six steps. You are involved in the first four; we carry the rest and tell you where things stand at every turn." />
       <Reveal as="section" className="wrap pb-[clamp(4rem,8vw,8rem)]">
         <ol>
           {STEPS.map(([t, d, id, v], i) => (
@@ -38,8 +38,7 @@ export default function Page() {
       <section className="rule">
         <div className="wrap section grid-12 gap-y-10">
           <div className="col-span-12 md:col-span-5">
-            <p className="label mb-4">The Perfect Fit Kit</p>
-            <h2 className="display d-md">A small parcel that saves a great deal of trouble.</h2>
+            <h2 className="display d-md">The Perfect Fit Kit: your size, confirmed before casting</h2>
           </div>
           <div className="col-span-12 md:col-span-6 md:col-start-7 prose-body space-y-4">
             <p>A ring sizer with width guidance, a wrist tape with fit notes, a chain-length guide and true-scale reference cards for earrings and pendants — with a card that links straight to your order.</p>
@@ -50,7 +49,7 @@ export default function Page() {
       </section>
       <section className="rule">
         <div className="wrap section grid-12 gap-y-8">
-          <h2 className="display d-md col-span-12 md:col-span-5">What we promise, and what we do not — yet.</h2>
+          <h2 className="display d-md col-span-12 md:col-span-5">What we promise, and what we do not promise yet</h2>
           <div className="col-span-12 md:col-span-6 md:col-start-7 prose-body space-y-4">
             <p>We are a young house. Until our workshops have a record we can stand on, we quote timelines order by order rather than advertise a number. Your quote states the price, the materials and the date; if anything changes you hear it from us first, with the choice to wait or be refunded.</p>
             <div className="flex gap-3 flex-wrap pt-3">

@@ -53,7 +53,7 @@ export default function Passport({ serial, qr }: { serial: string; qr: string })
         <div className="col-span-12 lg:col-span-5">
           <p className="label mb-4">Digital Jewelry Passport</p>
           <h1 className="display d-lg">{name}</h1>
-          <p className="label mt-4">Serial {serial} · Design {designId}{creator ? ` · designed by ${creator.name}` : ""}</p>
+          <p className="label mt-4">Serial {serial}, Design {designId}{creator ? `, designed by ${creator.name}` : ""}</p>
           <div className="mt-8 relative aspect-square" style={{ background: "var(--paper-2)" }}>
             {sample ? <Plate id="V01" alt="Halcyon" ground="paper" className="absolute inset-0" /> : <Live spec={spec} controls />}
             <span className="label absolute left-3 bottom-3">Concept render — a photograph of the finished piece appears here</span>

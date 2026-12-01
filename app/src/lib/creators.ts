@@ -29,7 +29,7 @@ export const CREATORS: Creator[] = [
     city: "Lisbon",
     statement: "Two colours that should not work, set close enough to argue.",
     bio: "Noor mixes dye lots for a weaving mill. She came to stones the way she comes to thread — by putting one next to another and waiting to see which one changes.",
-    philosophy: ["Symmetry is a default, not a virtue.", "Colour first, carat second.", "Low settings. Real life has door handles."],
+    philosophy: ["Symmetry is a default, not a virtue.", "Colour first, carat second.", "Low settings, because hands open doors."],
     collection: { title: "Adjacent", note: "Stones in conversation" },
     hue: "#c9836c",
   },

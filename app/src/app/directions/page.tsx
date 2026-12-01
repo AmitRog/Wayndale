@@ -8,18 +8,18 @@ const DIRS = [
   {
     id: "atelier" as const,
     n: "A",
-    name: "Atelier",
-    idea: "Sculptural, editorial, contemporary luxury",
+    name: "Bench",
+    idea: "Exact, warm, hand-finished",
     notes: [
-      ["Art direction", "A museum catalogue for objects that do not exist yet. Pieces float on warm paper like plates in a monograph."],
-      ["Palette", "Bone paper, soft black ink, one cinnabar accent used sparingly. No gold, no black velvet."],
-      ["Typography", "Instrument Serif at monumental sizes against small mono captions; Inter Tight for reading."],
-      ["Photography", "Single object, soft overhead key, long lens, generous negative space. Macro for intimacy."],
-      ["Composition", "Asymmetric twelve-column grid; images step down the page; captions numbered like plates."],
-      ["Motion", "Slow rises and cross-fades; the hero piece can be turned by hand."],
-      ["Texture", "Paper and polished metal. Nothing glossy in the interface itself."],
+      ["Idea", "Everything on the page is either the piece or a fact about the piece."],
+      ["Palette", "The white of a grading tray, true black, neutral photographic greys. One accent, the blue of the hidden sapphire. Colour belongs to the gold and the stones."],
+      ["Typography", "Besley, a Clarendon like the lettering on jewellers’ trade cards, for headlines only. IBM Plex Sans for everything else, sentence case, tabular figures."],
+      ["Imagery", "One piece per frame on a neutral ground. The second view replaces the first on hover."],
+      ["Layout", "Sized by content. Lines only inside lists and specifications."],
+      ["Motion", "Almost none. The piece turns when you turn it and changes when you change it."],
+      ["Signature", "Metal fineness shown as a hallmark stamp: 585, 750, Pt950, Ag925."],
     ],
-    hero: ["Your imagination,", "made precious."],
+    hero: ["Describe the ring you have in mind.", "We make it in gold."],
     grounds: ["stone", "clay", "default"] as const,
   },
   {
@@ -65,15 +65,14 @@ export default function Directions() {
   return (
     <div>
       <header className="wrap pt-[clamp(7rem,12vw,10rem)] pb-12">
-        <p className="label mb-5">Brand exploration · provisional</p>
-        <h1 className="display d-lg max-w-[13em]">Three art directions, built — not described.</h1>
-        <p className="lede mt-6">Each panel below is the live design system under a different direction. Apply one and the whole site follows. Atelier is the working default; Caliber’s drawing language is already borrowed inside the studio and the blueprint.</p>
+        <h1 className="display d-lg max-w-[13em]">Three art directions, each applied to the live site</h1>
+        <p className="lede mt-6">Each panel is the same site under a different direction. Apply one and every page follows. Bench is the working default.</p>
       </header>
       {DIRS.map((d) => (
         <section key={d.id} data-theme={d.id} style={{ background: "var(--paper)", color: "var(--ink)", fontFamily: "var(--font-sans)", borderTop: "1px solid var(--line)", backgroundImage: d.id === "caliber" ? "linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)" : undefined, backgroundSize: "96px 96px" }}>
           <div className="wrap py-[clamp(3rem,6vw,6rem)]">
             <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10">
-              <p className="label label-ink">Direction {d.n} — {d.name} · {d.idea}</p>
+              <p className="label label-ink">Direction {d.n} — {d.name}, {d.idea}</p>
               <button className="btn btn-sm" onClick={() => (setTheme(d.id), window.scrollTo({ top: 0, behavior: "smooth" }))}>
                 {hydrated && theme === d.id ? "Currently applied" : `Apply ${d.name} site-wide`}
               </button>
@@ -90,7 +89,7 @@ export default function Directions() {
                   {d.id === "caliber" && (
                     <>
                       <span className="dim" style={{ left: "4%", top: "30%", color: "var(--accent)" }}>⌀ 5.2 est.</span>
-                      <span className="dim r" style={{ right: "4%", top: "62%", color: "var(--accent)" }}>US 6 · 16.5 ID</span>
+                      <span className="dim r" style={{ right: "4%", top: "62%", color: "var(--accent)" }}>US 6, 16.5 ID</span>
                       <span className="label absolute left-3 bottom-3">Sheet 01 / R02 / perspective</span>
                     </>
                   )}
@@ -101,7 +100,7 @@ export default function Directions() {
             <div className={`grid grid-cols-3 mt-10 ${d.id === "specimen" ? "gap-0" : "gap-[clamp(0.75rem,1.6vw,1.75rem)]"}`}>
               {(["T01", "A01", "E01"] as const).map((id, i) => (
                 <div key={id}>
-                  <Plate id={id} alt="" ground={d.grounds[i]} className="aspect-[4/5]" caption={d.id === "atelier" ? <span>Pl. 0{i + 2}</span> : d.id === "caliber" ? <span>{id} · front · 1:1</span> : undefined} />
+                  <Plate id={id} alt="" ground={d.grounds[i]} className="aspect-[4/5]" caption={d.id === "caliber" ? <span>{id}, front, 1:1</span> : undefined} />
                   <div className={`flex justify-between gap-3 ${d.id === "specimen" ? "p-3 border-b border-r border-line" : "mt-3"}`}>
                     <span className="display d-sm">{["Twofold", "Béton", "The Pair"][i]}</span>
                     <span className="label label-ink">{["Shop", "Designers", "Shop"][i]}</span>

@@ -39,14 +39,14 @@ export default function Pricing() {
       <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a piece to price">
         {PIECES.map((p) => (
           <button key={p.id} className="chip" aria-pressed={p.id === id} onClick={() => setId(p.id)}>
-            {p.id} · {p.name}
+            {p.id}, {p.name}
           </button>
         ))}
       </div>
       <div className="grid-12 mt-10 gap-y-10">
         <div className="col-span-12 lg:col-span-4">
           <Plate id={piece.id} alt={`${piece.name} — concept render`} ground="stone" className="aspect-square" caption={<><span>{piece.id} — {piece.name}</span><span>Concept</span></>} />
-          <p className="label mt-4">{piece.line} · {piece.creator === "house" ? "House design — no royalty" : "Creator design — royalty applies"}</p>
+          <p className="label mt-4">{piece.line}, {piece.creator === "house" ? "House design — no royalty" : "Creator design — royalty applies"}</p>
           <p className="prose-body mt-3 text-[0.92rem]">
             The browser sends only the specification. Metal weight is estimated on the server from the parametric model&rsquo;s volume; the price comes back from{" "}
             <span className="font-mono text-[0.82em]">/api/estimate</span>. Customers never receive the lines on the right.
@@ -57,7 +57,7 @@ export default function Pricing() {
           {d && (
             <>
               <div className="flex justify-between items-baseline">
-                <p className="label">Direct cost — sample price book {d.priceBookId}</p>
+                <p className="label">Direct cost from sample price book {d.priceBookId}</p>
                 <p className="label">USD</p>
               </div>
               <ul className="mt-3">
@@ -106,7 +106,7 @@ export default function Pricing() {
                 </li>
                 <li className="flex justify-between gap-6 py-3 rule font-medium" style={{ borderTopColor: "var(--ink)" }}>
                   <span>Contribution before acquisition &amp; fixed costs</span>
-                  <span className="font-mono text-[0.86rem] tabular-nums">{usd(d.contribution)} · {pct(d.contribution / d.price)}</span>
+                  <span className="font-mono text-[0.86rem] tabular-nums">{usd(d.contribution)}, {pct(d.contribution / d.price)}</span>
                 </li>
               </ul>
               <div className="grid grid-cols-2 gap-6 mt-8">

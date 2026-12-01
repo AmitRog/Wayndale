@@ -7,7 +7,7 @@ export const metadata = { title: "About" };
 export default function Page() {
   return (
     <>
-      <PageHead kicker="About the house" title={<>Most people have imagined a piece of jewelry. <em>Almost none have had it made.</em></>} />
+      <PageHead kicker="About the house" title={<>Made-to-order jewelry for people who are not jewellers</>} />
       <section className="wrap grid-12 gap-y-12 pb-[clamp(4rem,8vw,8rem)]">
         <div className="col-span-12 md:col-span-5">
           <Plate id="T01" hover="macro" alt="Twofold two-stone ring" ground="clay" className="aspect-[4/5]" caption={<><span>Twofold</span><span>Concept render</span></>} />
@@ -27,9 +27,9 @@ export default function Page() {
       <section className="rule">
         <div className="wrap section grid md:grid-cols-3 gap-x-[clamp(1rem,3vw,4rem)] gap-y-10">
           {[
-            ["Creativity belongs to everyone.", "The studio is built for people who have never held a loupe."],
-            ["Craft belongs to professionals.", "Nothing is made until someone qualified has put their name to it."],
-            ["Honesty is the luxury.", "Real metal, disclosed stones, plain words, and a record you can keep."],
+            ["Anyone can design.", "The studio is built for people who have never held a loupe."],
+            ["Professionals make it.", "Nothing is made until someone qualified has put their name to it."],
+            ["Plain description.", "Solid metal, disclosed stones, and a record of the piece you can keep."],
           ].map(([t, d]) => (
             <div key={t}>
               <h2 className="display d-md">{t}</h2>

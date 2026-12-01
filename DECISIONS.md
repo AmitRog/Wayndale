@@ -5,7 +5,7 @@
 | # | Decision | Status | Why / how to reverse |
 |---|---|---|---|
 | 1 | Working name "Wayndale" (the repository name) | PROVISIONAL | One file: `app/src/lib/brand.ts`. Not a brand recommendation; needs trademark search. |
-| 2 | Default art direction **Atelier**, borrowing **Caliber**'s drawing language inside the studio/blueprint | PROVISIONAL | Theme tokens in `globals.css`; switch live in the footer or `/directions`. |
+| 2 | Default art direction **Bench** (white, Clarendon headlines, sapphire accent, hallmark signature). Replaced Atelier, which matched common AI-design tells | PROVISIONAL | Theme tokens in `globals.css`; rationale in `brand/BRAND_DIRECTION.md`. |
 | 3 | Guests browse; all meaningful actions need email + phone verified account | FIRM | Enforced by `useGate` (client) and `proxy.ts` (server). |
 | 4 | Stack: Next.js 16 / TypeScript / Tailwind 4 / three.js; Postgres (Supabase) for production | PROVISIONAL | Empty repo at start; mainstream, cheap, one deployable. |
 | 5 | Imagery from our own parametric engine rather than generated images | PROVISIONAL | Honest ("concept render"), zero cost, and it makes refinement genuinely interactive. Real photography replaces it after samples exist. |

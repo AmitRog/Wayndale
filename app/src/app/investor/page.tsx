@@ -26,7 +26,7 @@ function Chapter({ id, n, kicker, title, children, tone }: { id: string; n: stri
       <Reveal className="wrap">
         <div className="grid-12 gap-y-6 reveal">
           <p className="col-span-12 md:col-span-2 label" style={tone === "dark" ? { color: "color-mix(in srgb, var(--on-dark) 60%, transparent)" } : undefined}>
-            {n} — {kicker}
+            {kicker}
           </p>
           <h2 className="col-span-12 md:col-span-9 display d-lg">{title}</h2>
         </div>
@@ -99,7 +99,7 @@ export default function InvestorPage() {
 
       {/* 1 — opening */}
       <section id="what" className="wrap pt-24 md:pt-28 pb-[clamp(3rem,6vw,6rem)] scroll-mt-16">
-        <p className="label">Partner briefing · not for distribution · sample data throughout</p>
+        <p className="label">Partner briefing, not for distribution, sample data throughout</p>
         <h1 className="display d-xl mt-6 rise">
           <span>A jewelry house</span>
           <span>where the client</span>
@@ -114,7 +114,7 @@ export default function InvestorPage() {
           </p>
         </div>
         <div className="grid-12 gap-y-6 mt-[clamp(2.5rem,5vw,5rem)]">
-          <Plate id="R02" view="hero" hover="macro" alt="The Ten — anniversary ring, concept render" ground="stone" priority className="col-span-12 lg:col-span-8 aspect-[4/3] lg:aspect-[16/10]" caption={<><span>Pl. 01 — The Ten, from one paragraph of text</span><span>Concept render · not yet made</span></>} />
+          <Plate id="R02" view="hero" hover="macro" alt="The Ten — anniversary ring, concept render" ground="stone" priority className="col-span-12 lg:col-span-8 aspect-[4/3] lg:aspect-[16/10]" caption={<><span>Pl. 01 — The Ten, from one paragraph of text</span><span>Concept render, not yet made</span></>} />
           <div className="col-span-12 lg:col-span-4 flex flex-col justify-between gap-8">
             <Plate id="R02" view="side" alt="The Ten, profile showing the hidden sapphire" ground="dark" className="aspect-[4/3] lg:aspect-auto lg:flex-1" caption={<span>Profile — the hidden sapphire</span>} />
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5">
@@ -208,7 +208,7 @@ export default function InvestorPage() {
                 <dt className="label mt-2">creator-referred sale</dt>
               </div>
             </dl>
-            <p className="label">Provisional rates — an open decision. The royalty is already inside the pricing formula above, so it is paid from price, not from margin.</p>
+            <p className="label">Provisional rates, still an open decision. The royalty is already inside the pricing formula above, so it is paid from price, not from margin.</p>
           </div>
           <div className="col-span-12 lg:col-span-6 lg:col-start-7">
             <p className="label mb-3">How the ledger behaves</p>

@@ -18,82 +18,57 @@ export default function Home() {
           <Live spec={ten.spec} controls view="hero" />
         </div>
         <div className="wrap relative pointer-events-none pb-[clamp(2rem,5vw,4.5rem)]">
-          <p className="label mb-[clamp(1rem,2vw,2rem)]">A new kind of jewelry house</p>
-          <h1 className="display d-xl rise rise-play max-w-[9em]">
-            <span>Your imagination,</span>
-            <span>
-              <em>made precious.</em>
-            </span>
-          </h1>
+          <h1 className="display d-xl max-w-[11em]">Describe the ring you have in mind. We make it in gold.</h1>
           <div className="mt-[clamp(1.5rem,3vw,3rem)] grid-12 items-end gap-y-8">
             <p className="lede col-span-12 md:col-span-5">
-              Describe the piece you have always pictured. We draw it with you, have it reviewed by working jewellers, and make it in gold and stone — one at a time.
+              Write a few sentences about the piece. You get three designs you can turn and change, a price that follows every change, and a jeweller’s review before anything is cast.
             </p>
             <div className="col-span-12 md:col-span-4 md:col-start-7 flex flex-wrap gap-3 pointer-events-auto">
               <Link href="/create" className="btn">
                 Begin a design
               </Link>
               <Link href="/shop" className="btn btn-ghost">
-                Enter the shop
+                See the shop
               </Link>
             </div>
             <p className="label col-span-12 md:col-span-2 md:col-start-11 md:text-right">
-              Pl. 01 — The Ten
-              <br />
-              Drawn from one sentence
-              <br />
-              Concept · drag to turn
+              The Ten, an anniversary ring drawn from one sentence. Concept model: drag to turn it.
             </p>
           </div>
         </div>
       </section>
-
-      {/* ── Ticker ── */}
-      <div className="rule border-b border-line overflow-hidden py-4" aria-hidden>
-        <div className="marquee label label-ink">
-          {Array.from({ length: 2 }).map((_, k) => (
-            <span key={k} className="flex">
-              {["Imagined by you", "Drawn together", "Reviewed by a jeweller", "Cast in solid gold", "Set by hand", "Documented stone by stone", "Delivered insured"].map((t) => (
-                <span key={t} className="px-8 flex items-center gap-16">
-                  {t} <span style={{ color: "var(--accent)" }}>✦</span>
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* ── Three doors ── */}
       <Reveal as="section" className="wrap section">
         <div className="grid-12 gap-y-14">
           <div className="col-span-12 md:col-span-7 reveal">
             <Link href="/create" className="block group">
-              <Plate id="R02" view="macro" hover="side" alt="The Ten, close view of the centre stone and branch detail" ground="stone" className="aspect-[5/4]" caption={<><span>I.</span><span>Concept render</span></>} />
+              <Plate id="R02" view="macro" hover="side" alt="The Ten, close view of the centre stone and branch detail" ground="stone" className="aspect-[5/4]" />
               <div className="mt-5 flex justify-between items-baseline gap-6">
                 <h2 className="display d-md">Create</h2>
                 <span className="arrow-link">Open the studio</span>
               </div>
-              <p className="prose-body mt-3">Tell us about the person, the day, the shape in your head. See it take form, change the gold, move a stone, watch the price follow.</p>
+              <p className="prose-body mt-3">Describe a piece, pick one of three concepts, then change the metal, the stones and the proportions while the price updates.</p>
             </Link>
           </div>
           <div className="col-span-12 md:col-span-4 md:col-start-9 md:pt-[14vw] reveal">
             <Link href="/shop" className="block group">
-              <Plate id="E01" view="hero" hover="macro" alt="The Pair, diamond studs" ground="dark" className="aspect-[3/4]" caption={<><span>II.</span><span>Concept render</span></>} />
+              <Plate id="E01" view="hero" hover="macro" alt="The Pair, diamond studs" ground="dark" className="aspect-[3/4]" caption={<span>Concept render</span>} />
               <div className="mt-5 flex justify-between items-baseline gap-6">
                 <h2 className="display d-md">Shop</h2>
                 <span className="arrow-link">See the collection</span>
               </div>
-              <p className="prose-body mt-3">Pieces already drawn and specified — made to order, in the metal and stones you choose.</p>
+              <p className="prose-body mt-3">Twelve designs with full specifications, made to order in the metal and stones you choose.</p>
             </Link>
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-2 md:-mt-[6vw] reveal">
             <Link href="/designers" className="block group">
-              <Plate id="A01" view="hero" hover="side" alt="Béton block earrings by Ilan Varga" ground="moss" className="aspect-[4/3]" caption={<><span>III.</span><span>Concept render</span></>} />
+              <Plate id="A01" view="hero" hover="side" alt="Béton block earrings by Ilan Varga" ground="moss" className="aspect-[4/3]" caption={<span>Concept render</span>} />
               <div className="mt-5 flex justify-between items-baseline gap-6">
                 <h2 className="display d-md">Discover</h2>
                 <span className="arrow-link">Meet the designers</span>
               </div>
-              <p className="prose-body mt-3">An architect, a colourist, a ceramicist. None of them jewellers. All of them with something to say in gold.</p>
+              <p className="prose-body mt-3">Collections by an architect, a textile colourist and a ceramicist, engineered and made by us.</p>
             </Link>
           </div>
         </div>
@@ -102,13 +77,9 @@ export default function Home() {
       {/* ── The sentence ── */}
       <section className="on-dark" style={{ background: "var(--dark)", color: "var(--on-dark)" }}>
         <Reveal className="wrap section grid-12 gap-y-12">
-          <p className="label col-span-12 md:col-span-2 reveal" style={{ color: "color-mix(in srgb, var(--on-dark) 60%, transparent)" }}>
-            It began as
-            <br />
-            one sentence
-          </p>
-          <blockquote className="col-span-12 md:col-span-9 serif-quote reveal" style={{ fontSize: "clamp(1.7rem, 4.1vw, 4.2rem)", lineHeight: 1.05 }}>
-            “A ring for our tenth anniversary. Two delicate branches meeting, a centre diamond, ten small diamonds — <em>and a sapphire hidden where only she will find it.</em>”
+          <p className="label col-span-12 md:col-span-2" style={{ color: "color-mix(in srgb, var(--on-dark) 60%, transparent)" }}>The brief for The Ten, as it was written</p>
+          <blockquote className="col-span-12 md:col-span-9 serif-quote reveal" style={{ fontSize: "clamp(1.4rem, 2.6vw, 2.4rem)", lineHeight: 1.25 }}>
+            “A ring for our tenth anniversary. Two delicate branches meeting, a centre diamond, ten small diamonds — and a sapphire hidden where only she will find it.”
           </blockquote>
           <div className="col-span-12 grid-12 gap-y-10 mt-6">
             {[
@@ -121,9 +92,6 @@ export default function Home() {
                 <div className="aspect-square relative" style={{ border: "1px solid color-mix(in srgb, var(--on-dark) 22%, transparent)" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/renders/${id}-${v}.webp`} alt="" loading="lazy" className="absolute inset-[10%] w-[80%] h-[80%] object-contain" />
-                  <span className="label absolute top-3 left-3" style={{ color: "inherit" }}>
-                    {n}
-                  </span>
                 </div>
                 <h3 className="display d-sm mt-4">{t}</h3>
                 <p className="mt-2 text-[0.92rem] leading-relaxed" style={{ color: "color-mix(in srgb, var(--on-dark) 72%, transparent)" }}>
@@ -147,9 +115,7 @@ export default function Home() {
       <Reveal as="section" className="wrap section">
         <div className="flex items-end justify-between gap-6 mb-[clamp(2rem,4vw,4rem)]">
           <h2 className="display d-lg reveal">
-            Drawn, specified,
-            <br />
-            <em>ready to be made.</em>
+Twelve pieces, made to order
           </h2>
           <div className="hidden md:block">
             <ArrowLink href="/shop">All pieces</ArrowLink>
@@ -174,15 +140,14 @@ export default function Home() {
             );
           })}
         </ul>
-        <p className="label mt-10">Indicative prices from a sample price book · {PIECES.length} concept pieces · none yet manufactured</p>
+        <p className="label mt-10">Prices are estimates from a sample price book. These are concept pieces; none has been manufactured yet.</p>
       </Reveal>
 
       {/* ── Designers ── */}
       <Reveal as="section" className="rule">
         <div className="wrap section grid-12 gap-y-12">
           <div className="col-span-12 md:col-span-4 reveal">
-            <p className="label mb-5">The designers</p>
-            <h2 className="display d-md">You do not need to be a jeweller to have something worth making.</h2>
+            <h2 className="display d-md">Designs by people who are not jewellers</h2>
             <p className="prose-body mt-6">Anyone with an eye can publish here. We handle the engineering, the gold, the stones, the making and the delivery — and pay a royalty on every piece sold.</p>
             <div className="mt-8 flex flex-col gap-4">
               <ArrowLink href="/designers">Visit the gallery</ArrowLink>
@@ -211,7 +176,7 @@ export default function Home() {
       <Reveal as="section" className="rule" >
         <div className="wrap section grid-12 gap-y-10">
           <h2 className="display d-lg col-span-12 md:col-span-8 reveal">
-            Nothing here is called <em>certified</em> unless someone qualified has signed it.
+            Nothing here is called certified unless someone qualified has signed it.
           </h2>
           <ol className="col-span-12 md:col-span-7 md:col-start-6 mt-4">
             {[
@@ -222,7 +187,7 @@ export default function Home() {
               ["The finished piece", "Measured, weighed, photographed and recorded in its own passport."],
             ].map(([t, d], i) => (
               <li key={t} className="reveal rule py-6 grid grid-cols-[3rem_1fr] md:grid-cols-[4rem_14rem_1fr] gap-x-4 items-baseline">
-                <span className="label">0{i + 1}</span>
+                <span />
                 <span className="display d-sm">{t}</span>
                 <span className="prose-body col-start-2 md:col-start-3 mt-2 md:mt-0">{d}</span>
               </li>

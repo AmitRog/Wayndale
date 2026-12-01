@@ -136,8 +136,8 @@ function Footer() {
   return (
     <footer className="on-dark" style={{ background: "var(--dark)", color: "var(--on-dark)" }}>
       <div className="wrap pt-[clamp(4rem,8vw,8rem)] pb-8">
-        <p className="display d-lg max-w-[11em]">
-          Bring us a sentence. <em>Leave with an heirloom.</em>
+        <p className="display d-lg max-w-[14em]">
+          Tell us about the piece you want made
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/create" className="btn">
@@ -171,7 +171,7 @@ function Footer() {
             <div className="flex flex-wrap gap-2 mb-3" role="group" aria-label="Art direction">
               {(["atelier", "specimen", "caliber"] as const).map((t) => (
                 <button key={t} className="chip" style={{ color: "inherit", borderColor: "color-mix(in srgb, var(--on-dark) 35%, transparent)" }} data-on={hydrated && theme === t} onClick={() => setTheme(t)}>
-                  {t}
+                  {t === "atelier" ? "bench" : t}
                 </button>
               ))}
             </div>

@@ -21,13 +21,12 @@ const TERMS: [string, string][] = [
 export default function Page() {
   return (
     <>
-      <PageHead kicker="Trust centre" title={<>We would rather be <em>precise</em> than impressive.</>} lede="Fine jewelry is bought on trust. Ours is built in five layers, and described in plain words — including the words we refuse to use loosely." />
+      <PageHead kicker="Trust centre" title={<>How we verify what we sell</>} lede="Five checks stand between a design and a delivered piece. Each is described below, along with the terms we keep separate instead of calling everything certified." />
       <Reveal as="section" className="wrap pb-[clamp(3rem,6vw,6rem)]">
         <ol>
           {LAYERS.map(([t, s, pts], i) => (
             <li key={t} className="reveal rule grid-12 gap-y-4 py-[clamp(2rem,3.5vw,3.5rem)]">
-              <span className="label col-span-12 md:col-span-1 pt-3">0{i + 1}</span>
-              <div className="col-span-12 md:col-span-4">
+              <div className="col-span-12 md:col-span-5">
                 <h2 className="display d-md">{t}</h2>
                 <p className="label mt-2">{s}</p>
               </div>
@@ -47,8 +46,7 @@ export default function Page() {
       <section className="on-dark" style={{ background: "var(--dark)", color: "var(--on-dark)" }}>
         <div className="wrap section grid-12 gap-y-10">
           <div className="col-span-12 md:col-span-5">
-            <p className="label mb-4" style={{ color: "color-mix(in srgb, var(--on-dark) 60%, transparent)" }}>Five different things</p>
-            <h2 className="display d-lg">There is no single badge that says “certified”.</h2>
+            <h2 className="display d-lg">Five kinds of assurance, never merged into one badge</h2>
             <p className="mt-6 leading-relaxed" style={{ color: "color-mix(in srgb, var(--on-dark) 75%, transparent)" }}>These five kinds of assurance are not interchangeable, so we never fold them into one stamp. Every record in a piece’s passport says which kind it is.</p>
           </div>
           <dl className="col-span-12 md:col-span-6 md:col-start-7">
@@ -63,8 +61,7 @@ export default function Page() {
       </section>
       <section className="wrap section grid-12 gap-y-12">
         <div className="col-span-12 md:col-span-5">
-          <p className="label mb-4">Stones & reports</p>
-          <h2 className="display d-md">Not every stone needs a laboratory. The important ones get one.</h2>
+          <h2 className="display d-md">Which stones get a laboratory report</h2>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7 prose-body space-y-4">
           <p>Centre diamonds of 0.30 ct and above are supplied with a report from an independent gemological laboratory, and the report number is linked to that stone in the passport. Small accent stones are covered by supplier declaration and our own inspection — an individual report on each would cost more than the stone.</p>
@@ -72,8 +69,7 @@ export default function Page() {
           <p>A report describes a stone. It does not by itself establish where the stone was mined, how it was traded, or that it is the stone in a given jewel — which is why we keep our own chain linking report, stone, workshop and finished piece.</p>
         </div>
         <div className="col-span-12 md:col-span-5">
-          <p className="label mb-4">The passport</p>
-          <h2 className="display d-md">A record that travels with the piece.</h2>
+          <h2 className="display d-md">The passport: a record that travels with the piece</h2>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7 prose-body space-y-4">
           <p>Every finished piece receives its own serial number and a digital passport: materials, final measured weight, stones and any report numbers, who approved what, inspection records, care and service history.</p>
@@ -83,8 +79,7 @@ export default function Page() {
           </Link>
         </div>
         <div className="col-span-12 md:col-span-5">
-          <p className="label mb-4">Delivery, care, warranty</p>
-          <h2 className="display d-md">After it leaves us.</h2>
+          <h2 className="display d-md">Delivery, care and warranty</h2>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-7 prose-body space-y-4">
           <p>Pieces travel insured, in discreet outer packaging, and are released against a signature. Care guidance is written for the specific metals and stones in your piece.</p>

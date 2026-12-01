@@ -6,7 +6,7 @@ export const metadata = { title: "Become a designer" };
 export default function Page() {
   return (
     <>
-      <PageHead kicker="For creators" title={<>You bring the idea. <em>We bring the workshop.</em></>} lede="If you can describe a piece worth wearing, you can publish it here. No bench, no inventory, no minimum order — and a royalty each time it is made for someone." />
+      <PageHead kicker="For creators" title={<>Publish a jewelry design and earn a royalty when it is made</>} lede="If you can describe a piece worth wearing, you can publish it here. No bench, no inventory, no minimum order — and a royalty each time it is made for someone." />
       <Reveal as="section" className="rule">
         <div className="wrap section grid-12 gap-y-12">
           <div className="col-span-12 md:col-span-5 reveal">
@@ -20,7 +20,7 @@ export default function Page() {
               ["Earn", "Each time a piece is ordered we make it, deliver it, stand behind it — and credit your royalty."],
             ].map(([t, d], i) => (
               <li key={t} className="reveal rule py-7 grid grid-cols-[3rem_1fr] gap-x-4">
-                <span className="label pt-2">0{i + 1}</span>
+                <span className="label pt-2">{i + 1}</span>
                 <div>
                   <h2 className="display d-md">{t}</h2>
                   <p className="prose-body mt-3">{d}</p>
@@ -33,7 +33,7 @@ export default function Page() {
       </Reveal>
       <section className="on-dark" style={{ background: "var(--dark)", color: "var(--on-dark)" }}>
         <div className="wrap section grid-12 gap-y-10">
-          <h2 className="display d-lg col-span-12 md:col-span-6">What we take off your hands.</h2>
+          <h2 className="display d-lg col-span-12 md:col-span-6">What we handle for you</h2>
           <ul className="col-span-12 md:col-span-5 md:col-start-8 columns-2 gap-8 text-[0.98rem] leading-loose">
             {["Engineering validation", "Materials & sourcing", "Manufacturing", "Pricing", "Payments", "Verification", "Packaging", "Insured shipping", "Customer care", "Returns & warranty", "Royalty statements", "Tax paperwork support"].map((x) => (
               <li key={x}>{x}</li>
@@ -43,8 +43,7 @@ export default function Page() {
       </section>
       <section className="wrap section grid-12 gap-y-10">
         <div className="col-span-12 md:col-span-5">
-          <p className="label mb-4">The arrangement, plainly</p>
-          <h2 className="display d-md">A royalty on every piece sold. Nothing to pay, ever.</h2>
+          <h2 className="display d-md">How the royalty works</h2>
         </div>
         <dl className="col-span-12 md:col-span-6 md:col-start-7">
           {[

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { PageHead, Plate, Price } from "@/components/bits";
+import { Hallmark, PageHead, Plate, Price } from "@/components/bits";
 import { useCatalog } from "@/components/hooks";
 import { CATEGORY_LABEL, GROUND, PIECES } from "@/lib/pieces";
 import { creatorBySlug } from "@/lib/creators";
@@ -53,7 +53,7 @@ export default function Shop() {
   const clear = () => (setTone(""), setStone(""), setStyle(""), setOccasion(""), setMax(0), setCategory("all"));
   return (
     <>
-      <PageHead kicker="The shop" title={<>Pieces drawn to be <em>made for one person.</em></>} lede="Every piece here is made to order in the metal, stones and size you choose. Prices are indicative until a specialist confirms your quote." />
+      <PageHead kicker="The shop" title={<>The shop</>} lede="Every piece here is made to order in the metal, stones and size you choose. Prices are indicative until a specialist confirms your quote." />
       <div className="wrap">
         <div className="rule border-b border-line py-4 flex items-center justify-between gap-4 flex-wrap">
           <div className="flex gap-x-6 gap-y-2 flex-wrap" role="group" aria-label="Category">
@@ -110,11 +110,11 @@ export default function Shop() {
           </div>
         )}
         <p className="label py-5" aria-live="polite">
-          {list.length} {list.length === 1 ? "piece" : "pieces"} · concept renders, not yet manufactured
+          {list.length} {list.length === 1 ? "piece" : "pieces"}, concept renders, not yet manufactured
         </p>
         {list.length === 0 ? (
           <div className="py-28 text-center">
-            <p className="display d-md">Nothing matches — yet.</p>
+            <p className="display d-md">No pieces match these filters</p>
             <p className="prose-body mx-auto mt-4">Loosen a filter, or describe what you are looking for and we will draw it.</p>
             <div className="mt-8 flex gap-3 justify-center">
               <button className="btn btn-ghost" onClick={clear}>
@@ -138,8 +138,8 @@ export default function Shop() {
                       <div className="min-w-0">
                         <h2 className="display d-sm">{p.name}</h2>
                         <p className="label mt-1">
-                          {p.line}
-                          {c ? ` · ${c.name}` : ""}
+                          <Hallmark metal={p.spec.metal} /> {p.line}
+                          {c ? `, ${c.name}` : ""}
                         </p>
                       </div>
                       <p className="label label-ink text-right whitespace-nowrap">{cat ? <>from <Price cents={cat[p.id].range.low} /></> : "—"}</p>
