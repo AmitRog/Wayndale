@@ -132,13 +132,14 @@ function Rig({ piece, view, controls }: { piece: BuiltPiece; view: ViewName; con
     camera.near = fit * 0.05;
     camera.far = fit * 12;
     camera.updateProjectionMatrix();
-    if (first.current || !controls) {
+    const still = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (first.current || !controls || still) {
       camera.position.copy(goal.current);
       camera.lookAt(target.current);
       ctl.current?.target.copy(target.current);
       first.current = false;
     }
-    moving.current = controls ? 50 : 0;
+    moving.current = controls && !still ? 50 : 0;
     invalidate();
   }, [piece, view, size.width, size.height, camera, invalidate, controls]);
 

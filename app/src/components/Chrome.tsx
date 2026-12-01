@@ -48,6 +48,10 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
   }, [open]);
   if (PRIVATE.some((p) => path.startsWith(p)))
     return (
@@ -71,7 +75,7 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
           <Wordmark />
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-9">
             {NAV.map(([l, h]) => (
-              <Link key={h} href={h} className="label label-ink link-quiet" aria-current={path.startsWith(h) ? "page" : undefined} style={path.startsWith(h) ? { color: "var(--accent)" } : undefined}>
+              <Link key={h} href={h} className="label label-ink link-quiet hit" aria-current={path.startsWith(h) ? "page" : undefined} style={path.startsWith(h) ? { color: "var(--accent)" } : undefined}>
                 {l}
               </Link>
             ))}
@@ -89,14 +93,14 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
                 Sign in
               </Link>
             )}
-            <button className="lg:hidden label label-ink" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
+            <button className="lg:hidden label label-ink hit" aria-expanded={open} aria-controls="mnav" onClick={() => setOpen(!open)}>
               {open ? "Close" : "Menu"}
             </button>
           </div>
         </div>
       </header>
       {open && (
-        <div id="mnav" className="fixed inset-0 z-40 lg:hidden flex flex-col justify-between pt-24 pb-8 wrap" style={{ background: "var(--paper)" }}>
+        <div id="mnav" className="menu-in fixed inset-0 z-40 lg:hidden flex flex-col justify-between pt-24 pb-8 wrap" style={{ background: "var(--paper)" }}>
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {[...NAV, ["Become a designer", "/become-a-designer"], ["Concierge", "/concierge"], ["About", "/about"]].map(([l, h]) => (
               <Link key={h} href={h} className="display" style={{ fontSize: "clamp(2.2rem, 10vw, 3.4rem)", lineHeight: 1.08 }}>
@@ -123,6 +127,7 @@ function Footer() {
   const setCurrency = useStore((s) => s.setCurrency);
   const reset = useStore((s) => s.reset);
   const hydrated = useHydrated();
+  const [confirmReset, setConfirmReset] = useState(false);
   const cols: [string, [string, string][]][] = [
     ["House", [["Create", "/create"], ["Shop", "/shop"], ["Designers", "/designers"], ["Become a designer", "/become-a-designer"]]],
     ["Assurance", [["How it works", "/how-it-works"], ["Our standards", "/standards"], ["Sample passport", "/passport/WD-SAMPLE-0001"], ["Concierge", "/concierge"]]],
@@ -177,9 +182,20 @@ function Footer() {
                 </button>
               ))}
             </div>
-            <button className="link text-[0.85rem]" onClick={() => (reset(), (window.location.href = "/"))}>
-              Reset demo data
-            </button>
+            {confirmReset ? (
+              <span className="flex flex-wrap gap-2 items-center text-[0.85rem]">
+                <button className="chip" style={{ color: "inherit", borderColor: "currentColor" }} onClick={() => (reset(), (window.location.href = "/"))}>
+                  Erase all demo data
+                </button>
+                <button className="link" autoFocus onClick={() => setConfirmReset(false)}>
+                  Cancel
+                </button>
+              </span>
+            ) : (
+              <button className="link text-[0.85rem]" onClick={() => setConfirmReset(true)}>
+                Reset demo data
+              </button>
+            )}
           </div>
         </div>
         <div className="mt-16 pt-6 flex flex-col md:flex-row justify-between gap-3 label" style={{ borderTop: "1px solid color-mix(in srgb, var(--on-dark) 22%, transparent)", color: "color-mix(in srgb, var(--on-dark) 60%, transparent)" }}>

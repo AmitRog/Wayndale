@@ -44,3 +44,16 @@ Until then every image carries "concept render — not yet manufactured". See `a
 ## References studied (inspiration only, nothing copied)
 Bottega Veneta and Jil Sander (restraint, scale of type), Aesop (paper tones, editorial captions), Loewe and Jacquemus
 (object-as-sculpture, colour grounds), Completedworks (sculptural jewelry on plain grounds), contemporary gallery sites (numbered works, wall-text voice).
+
+## Motion
+Reviewed against the `charles-ux-animation` rules (third-party skill by Charles Liu; used as guidance). One set of named tokens in
+`app/src/app/globals.css`: `--ease-out` for anything entering or leaving, `--ease-in-out` for things that move while on screen,
+`--t-press` 150 ms, `--t-open` 250 ms, `--t-image` 500 ms, `--t-reveal` 600 ms.
+- **Marketing pages** (home, gallery, standards) may run up to 1.5× the product timing table — calm reads as luxury. **Product UI** (studio, order pages, back office) stays fast and mostly still.
+- Entrances play only on the home hero. Inner pages do not replay an entrance on every navigation.
+- Buttons and chips press to 0.97. Hover effects exist only for real pointers, never on touch.
+- Image hover: the link stays still, the image inside scales; second view cross-fades in place.
+- Accordions open with grid rows (no height animation). A recalculating price dims only after 300 ms, so fast answers never flicker.
+- Irreversible actions (reset demo data, decline a quote) name the action and ask once.
+- `prefers-reduced-motion`: nothing moves or scales; fades remain; the 3D camera snaps instead of gliding.
+Not yet done (polish): per-digit price roll, shared-element transition from shop card to product page, tooltip-free today so no tooltip rules apply.

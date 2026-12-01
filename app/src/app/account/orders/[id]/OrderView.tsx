@@ -20,6 +20,7 @@ export default function OrderView({ id }: { id: string }) {
   const order = useStore((s) => s.orders.find((o) => o.id === id));
   const { move, patchOrder } = useStore();
   const [size, setSize] = useState("");
+  const [declining, setDeclining] = useState(false);
   if (!hydrated) return <div className="min-h-screen" />;
   if (!order)
     return (
@@ -133,7 +134,14 @@ export default function OrderView({ id }: { id: string }) {
                 <p className="label mt-2">Confirmed price · valid until {o.quoteExpires ? new Date(o.quoteExpires).toLocaleDateString("en-US", { month: "long", day: "numeric" }) : "—"} · taxes and duties calculated separately</p>
                 <div className="flex gap-3 mt-5 flex-wrap">
                   <button className="btn" onClick={accept}>Accept quote</button>
-                  <button className="btn btn-ghost" onClick={decline}>Decline</button>
+                  {declining ? (
+                    <>
+                      <button className="btn btn-ghost" onClick={decline}>Decline this quote</button>
+                      <button className="btn btn-ghost" autoFocus onClick={() => setDeclining(false)}>Keep it</button>
+                    </>
+                  ) : (
+                    <button className="btn btn-ghost" onClick={() => setDeclining(true)}>Decline</button>
+                  )}
                 </div>
                 {s.deposit === "held" && <p className="label mt-3">Your $49 reservation is credited if you accept and refunded in full if you decline.</p>}
               </div>

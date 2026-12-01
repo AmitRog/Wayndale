@@ -139,7 +139,7 @@ export default function Product({ slug }: { slug: string }) {
 
           <div className="mt-10 rule pt-6" aria-live="polite">
             <p className="label mb-2">Indicative price{changed ? " · your configuration" : ""}</p>
-            <p className="display d-md" style={{ opacity: loading ? 0.45 : 1, transition: "opacity .2s" }}>
+            <p className="display d-md pending" data-pending={loading}>
               {est ? (
                 <>
                   <Price cents={est.range.low} /> – <Price cents={est.range.high} />
@@ -200,7 +200,11 @@ export default function Product({ slug }: { slug: string }) {
                   <span className="display d-sm">{title}</span>
                   <span className="label label-ink">{open === k ? "−" : "+"}</span>
                 </button>
-                {open === k && <div className="pb-7">{body}</div>}
+                <div className="expander" data-open={open === k} inert={open !== k}>
+                  <div>
+                    <div className="pb-7">{body}</div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>

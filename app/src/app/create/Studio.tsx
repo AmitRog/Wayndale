@@ -439,7 +439,7 @@ export default function Studio() {
               <div className="flex items-end justify-between gap-4 mt-3" aria-live="polite">
                 <div>
                   <p className="label">Indicative price</p>
-                  <p className="display d-sm mt-1" style={{ opacity: loading ? 0.45 : 1 }}>
+                  <p className="display d-sm mt-1 pending" data-pending={loading}>
                     {est ? <><Price cents={est.range.low} /> – <Price cents={est.range.high} /></> : "…"}
                   </p>
                 </div>

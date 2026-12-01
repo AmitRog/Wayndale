@@ -19,7 +19,7 @@ export default function Home() {
         </div>
         <div className="wrap relative pointer-events-none pb-[clamp(2rem,5vw,4.5rem)]">
           <p className="label mb-[clamp(1rem,2vw,2rem)]">A new kind of jewelry house</p>
-          <h1 className="display d-xl rise max-w-[9em]">
+          <h1 className="display d-xl rise rise-play max-w-[9em]">
             <span>Your imagination,</span>
             <span>
               <em>made precious.</em>
@@ -159,7 +159,7 @@ export default function Home() {
           {(["R01", "T01", "N01", "S01"] as const).map((id, i) => {
             const p = pieceById(id)!;
             return (
-              <li key={id} className="reveal" style={{ transitionDelay: `${i * 80}ms`, marginTop: i % 2 ? "clamp(0rem, 4vw, 4rem)" : 0 }}>
+              <li key={id} className="reveal" style={{ transitionDelay: `${i * 60}ms`, marginTop: i % 2 ? "clamp(0rem, 4vw, 4rem)" : 0 }}>
                 <Link href={`/shop/${p.slug}`} className="block">
                   <Plate id={id} hover="macro" alt={`${p.name} — ${p.line}`} ground={(["stone", "clay", "default", "slate"] as const)[i]} className="aspect-[4/5]" />
                   <div className="mt-4 flex justify-between gap-4">
